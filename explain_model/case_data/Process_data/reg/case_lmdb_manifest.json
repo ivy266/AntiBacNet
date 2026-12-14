@@ -1,0 +1,18 @@
+{
+  "source_csv": "explain_model/case_data/case_data.csv",
+  "source_csv_sha256": "fa2fd37672c1aecf97e8e71c627ffbaf02282b90f31757c1ab45b31bc27d09d5",
+  "generator": "explain_model/prepare_case_lmdb.py",
+  "generator_sha256": "8327c2f4c87468b454f12bab820fe4f7ea47c28372c7e6032d445143df36f172",
+  "rdkit_version": "2025.03.4",
+  "dictionary_sha256": "94135cb9a9198f988de684cb61e2c372882a3bd59b8320effbae704c38057127",
+  "subset": "Preddata",
+  "task_name": "data_AMR_reg",
+  "molecule_ids": [
+    "M01",
+    "M04",
+    "M24",
+    "M27"
+  ],
+  "conformers_per_molecule": 11,
+  "lmdb_sha256": "c81eedff901da4eb233c1c57a2332b7e9e1e1cec8e6c29df3193eeac35638322"
+}

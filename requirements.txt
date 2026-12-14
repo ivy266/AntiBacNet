@@ -1,0 +1,27 @@
+# AntiBacNet runtime dependencies.
+# Tested with Python 3.9 in the amr2 environment.
+#
+# PyTorch is CUDA-specific. This env uses CUDA 12.6:
+#   pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
+# (adjust the index-url to your CUDA version.)
+
+# --- deep learning ---
+torch==2.7.1
+
+# --- cheminformatics ---
+rdkit==2025.3.4
+
+# --- data / numerics ---
+numpy==2.0.2
+pandas==2.3.0
+scipy==1.13.1
+scikit-learn==1.6.1
+lmdb==1.6.2
+tqdm==4.67.1
+
+# --- explanation / plotting ---
+matplotlib==3.9.4
+Pillow==11.3.0
+
+tokenizers==0.21.2         # used by unicore/data/bert_tokenize_dataset.py
+importlib_metadata==8.7.1

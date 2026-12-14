@@ -1,0 +1,5 @@
+molecule_id,core,smiles,mic_um,log2mic,predict_log2(MIC)
+M01,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc([*:1])cc1)CO,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc(-c2ccc(N3CC4(COC4)C3)cc2)cc1)CO,0.582045073570497,-0.7807972151237267,-0.3508135015314276
+M04,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc([*:1])cc1)CO,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc(-c2ccc(C3COC3)cc2)cc1)CO,0.6435553084303168,-0.635863953015984,-0.7109979022632945
+M24,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc([*:1])cc1)CO,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc(-c2ccc(O[C@@H]3CS(=O)C[C@H]3O)cc2)cc1)CO,8.573406578803537,3.099868562309349,3.1164197314869275
+M27,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc([*:1])cc1)CO,C[C@H](O)c1nccn1[C@@H](C#Cc1ccc(-c2ccn(C)c(=O)c2)cc1)CO,88.05311804345968,6.460302187032314,5.204720172015103

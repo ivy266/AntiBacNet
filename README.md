@@ -101,11 +101,3 @@ The `explain_model/` workflow uses `explain_model/case_data/case_data.csv` and t
 If the case LMDB needs to be rebuilt from the CSV, run `(cd explain_model && python prepare_case_lmdb.py --overwrite)` first. `explain_core.py` calls `compute_mmp_ig.py` and generates figures automatically. For the command above, results are saved to `explain_model/case_data/explain_rerun/case_data/`, including `case_data_ig.json`, `case_data.csv`, `case_data_atom_scores.csv`, and molecule figures. `plot_core_ig.py` can redraw figures from an existing archive without recomputing IG.
 
 The included IG results are under `explain_model/case_data/explain/case_data/`. Use another unused `--out-dir` for subsequent reruns. See [the explanation README](explain_model/README.md) for details.
-
-## License
-
-The AntiBacNet source code and documentation are licensed under the [MIT License](LICENSE). The bundled Uni-Mol code retains its original copyright notices and [MIT license](unimol/LICENSE). Data and model checkpoints distributed through Zenodo may have separate reuse terms; consult the Zenodo record before redistributing them.
-
-## 📚 Reference
-
-AntiBacNet builds on [Uni-Mol](https://openreview.net/forum?id=6K2RM6wVqKu) (Zhou et al., ICLR 2023).

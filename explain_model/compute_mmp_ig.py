@@ -315,12 +315,33 @@ class ExplainForward:
 
 
 def load_model(root, checkpoint, task_kind, device, data_path):
-    from unicore import tasks
+    from unicore import options, tasks
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    if state.get("args") is None:
-        raise ValueError("Checkpoint must include architecture args")
-    config = copy.deepcopy(state["args"])
     task_name = "data_AMR_reg" if task_kind == "reg" else "data_AMR"
+    if state.get("args") is not None:
+        config = copy.deepcopy(state["args"])
+    else:
+        # Released checkpoints retain only state["model"]. Reconstruct the
+        # training architecture and data settings with the same Uni-Mol parser
+        # used by infer.py; strict state loading below checks their compatibility.
+        if set(state) != {"model"}:
+            raise ValueError("Checkpoint has no architecture args and is not model-only")
+        seed_dir = checkpoint.parent.parent.name
+        if not seed_dir.startswith("AMR_project_") or not seed_dir.removeprefix("AMR_project_").isdigit():
+            raise ValueError("Cannot recover model seed from checkpoint directory")
+        seed = int(seed_dir.removeprefix("AMR_project_"))
+        parser = options.get_validation_parser()
+        options.add_model_args(parser)
+        config = options.parse_args_and_arch(parser, input_args=[
+            str(data_path), "--task", "mol_finetune",
+            "--loss", "finetune_mse" if task_kind == "reg" else "finetune_cross_entropy",
+            "--arch", "unimol_base", "--task-name", task_name,
+            "--classification-head-name", task_name,
+            "--num-classes", "1" if task_kind == "reg" else "2",
+            "--dict-name", "dict.txt", "--conf-size", "11", "--only-polar", "0",
+            "--pooler-dropout", "0.1", "--seed", str(seed),
+            "--batch-size", "64" if task_kind == "reg" else "32",
+        ])
     if config.task_name != task_name or config.num_classes != (1 if task_kind == "reg" else 2):
         raise ValueError("Checkpoint task does not match --task")
     if config.only_polar != 0:

@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 
 ## 📦 Download model checkpoints
 
-Model checkpoints are distributed through the [AntiBacNet Zenodo record](https://doi.org/10.5281/zenodo.25176387) (DOI: `10.5281/zenodo.25176387`). Download the relevant ZIP archives and extract them under the repository root, preserving the directory structure shown below. The file name is `checkpoint_best.pt` in every case.
+Model checkpoints are distributed through the [AntiBacNet Zenodo record](https://doi.org/10.5281/zenodo.25176387) (DOI: [zenodo.org/records/25176387](https://zenodo.org/records/25176387)). Download the relevant ZIP archives and extract them under the repository root, preserving the directory structure shown below. The file name is `checkpoint_best.pt` in every case.
 
 | Archive content                                                          | Destination under `AntiBacNet/`                                        | Needed for                                            |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------- |
@@ -35,7 +35,7 @@ For the fine-tuned models, `<seed>` is one of `1234`, `1998`, `2023`, `2024`, or
 
 `antibio_pretrain_weight/checkpoint_best.pt` is the antibacterial domain-pretrained encoder checkpoint. Both fine-tuning scripts load it with `--finetune-from-model`; this repository does not include a domain-pretraining script. The two tasks use the same Uni-Mol backbone and 11 coordinate sets per molecule (10 generated 3D conformers and one 2D coordinate set).
 
-The CSV files included under `data/` are example data only, not the complete classification and regression datasets. Training and test LMDB files are not included. The complete datasets are available from the [AntiBacNet Zenodo record](https://doi.org/10.5281/zenodo.25176387) (DOI: `10.5281/zenodo.25176387`). To use the complete datasets, place the corresponding full `train.csv`, `valid.csv`, and `test.csv` splits at the paths below. Generate LMDB files from the CSVs before running the training or evaluation commands.
+The CSV files included under `data/` are example data only, not the complete classification and regression datasets. Training and test LMDB files are not included. The complete datasets are available from the [AntiBacNet Zenodo record](https://doi.org/10.5281/zenodo.25176387) (DOI: [zenodo.org/records/25176387](https://zenodo.org/records/25176387)). To use the complete datasets, place the corresponding full `train.csv`, `valid.csv`, and `test.csv` splits at the paths below. Generate LMDB files from the CSVs before running the training or evaluation commands.
 
 | Task                     | Training data                                           | Target                          | Fine-tuning script                  | Checkpoint selection   |
 | ------------------------ | ------------------------------------------------------- | ------------------------------- | ----------------------------------- | ---------------------- |
